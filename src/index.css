@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-theme-green: #22C55E;
+  --color-theme-green-dark: #15803D;
+  --color-theme-green-light: #BBF7D0;
+  --color-theme-green-text: #14532D;
+  --color-brand-black: #0A0A0A;
+  --color-brand-white: #FFFFFF;
+  --color-brand-off-white: #F7F7F5;
+  --color-brand-surface: #F0F0ED;
+  --color-brand-text: #6B6B6B;
+  --color-brand-smoke: #F4F4F1;
+  --color-border-subtle: rgba(0, 0, 0, 0.09);
+
+  --font-title: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+:root {
+  scroll-behavior: smooth;
+  --theme-color: #22C55E;
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --text-color: #6B6B6B;
+}
+
+::selection {
+  background: #BBF7D0;
+  color: #14532D;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F7F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #22C55E;
+  border-radius: 4px;
+}
+
+/* Specific component classes matching spec */
+.sec-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--theme-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sec-subtitle.line-shape::before,
+.sec-subtitle.line-shape::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1.5px;
+  background: var(--theme-color);
+}
+
+.sec-subtitle.line-shape::before {
+  margin-right: 2px;
+}
+
+.sec-subtitle.line-shape::after {
+  margin-left: 2px;
+}
+
+/* Primary Button - Green fill skew/overlay */
+.vs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--theme-color);
+  color: var(--black);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 6px;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.2);
+}
+
+.vs-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  width: 0%;
+  transition: width 0.35s ease;
+  z-index: 0;
+}
+
+.vs-btn span, .vs-btn i {
+  position: relative;
+  z-index: 1;
+}
+
+.vs-btn:hover {
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(10, 10, 10, 0.2);
+}
+
+.vs-btn:hover::before {
+  width: 100%;
+}
+
+/* Secondary Button - Black outline */
+.vs-btn2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: transparent;
+  color: var(--black);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1.5px solid var(--black);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.vs-btn2:hover {
+  background: var(--black);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Ghost - text + arrow */
+.btn-ghost {
+  background: none;
+  border: none;
+  color: var(--black);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  gap: 12px;
+  color: var(--theme-color);
+}
+
+/* Grid overlay background */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+/* Floating WhatsApp layout keyframes */
+@keyframes wpRing {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.wp-ring-effect {
+  animation: wpRing 2.5s ease-out infinite;
+}
+
+/* Smooth motion-reduced transition fallback */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
